@@ -1,10 +1,15 @@
 # Smart Bookmark App
 
-A production-ready bookmark manager built with Next.js, Supabase, and Tailwind CSS.
+I built this to keep a private list of links in sync across browser tabs. Each account has its own bookmarks.
 
-This application demonstrates secure authentication, row-level security (RLS),
-real-time synchronization across browser tabs, and production-minded UX patterns.
+## Try it in two tabs
 
+1. Sign in with Google and open the app in a second tab.
+2. Save a title and URL in the first tab. The second tab should show the new link without a refresh.
+3. Delete the link in the second tab and check that it disappears in the first.
+
+Supabase Realtime handles the updates. PostgreSQL row-level security limits access to the signed-in user's records.
+ 
 ---
 
 ## ✨ Features
@@ -84,7 +89,7 @@ ALTER TABLE public.bookmarks REPLICA IDENTITY FULL;
 ## 🧩 Challenges & How I Solved Them
 
 - **Realtime DELETE events not reliably removable by `new` payload**
-  - **Problem:** In realtime change payloads, DELETE events don’t include `new` row data.
+  - **Problem:** In realtime change payloads, DELETE events don't include `new` row data.
   - **Solution:** Used `payload.old.id` as the source of truth for removal and added a safe `refresh()` fallback for edge cases.
 
 - **Ensuring user privacy beyond frontend checks**
@@ -181,14 +186,6 @@ RLS ensures data isolation at the database layer.
 
 ---
 
-## 🧪 How to Test Realtime
-
-1. Open the app in two browser tabs.
-2. Add or delete bookmarks in one tab.
-3. Observe the second tab updating instantly without refresh.
-
----
-
 ## 🛠 Tech Stack
 
 - Next.js (App Router)
@@ -209,7 +206,7 @@ RLS ensures data isolation at the database layer.
 
 ## 🚀 Deployment
 
-LIVE Link : https://smart-bookmark-6n6nk5oqg-musclesgloves-projects.vercel.app/
+[Open Smart Bookmark](https://smart-bookmark-app-one-beryl.vercel.app)
 
 Build for production:
 
@@ -219,10 +216,4 @@ Build for production:
 
 ---
 
-## 👨‍💻 Author
-
-Built as part of a technical assessment demonstrating:
-
-- Secure full-stack implementation
-- Real-time distributed state handling
-- Production-minded UX and architecture decisions
+Built as a technical assessment with Next.js and Supabase.
