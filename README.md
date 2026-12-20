@@ -2,6 +2,10 @@
 
 I built this to keep a private list of links in sync across browser tabs. Each account has its own bookmarks.
 
+![Private bookmark form and saved links](docs/preview.png)
+
+*Preview of the bookmark form and list using a fictional account and sample links.*
+
 ## Try it in two tabs
 
 1. Sign in with Google and open the app in a second tab.
